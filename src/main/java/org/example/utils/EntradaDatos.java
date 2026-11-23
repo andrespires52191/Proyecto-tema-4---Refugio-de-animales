@@ -10,6 +10,6 @@ public class EntradaDatos {
         // petición al usuario
         System.out.print(pregunta);
         // respuesta del usuario
-        return scanner.nextLine();
+        return scanner.nextLine().trim();
     }
 }

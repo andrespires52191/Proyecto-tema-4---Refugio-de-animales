@@ -93,6 +93,10 @@ public class MenuAnimales {
         Animal animal = null;
         try {
             String nombre = preguntar("Nombre del animal: ");
+            if (nombre.isEmpty()) {
+                System.out.println("El nombre no puede estar vacío");
+                return null;
+            }
 
             String especie = preguntar("Especie del animal: ");
 
@@ -135,9 +139,9 @@ public class MenuAnimales {
 
         try {
             animalDao.create(animal);
-            System.out.println("Animal modificado correctamente");
+            System.out.println("Animal creado correctamente");
         } catch (Exception e) {
-            System.out.println("Error al modificar el animal: " + e.getMessage());
+            System.out.println("Error al crear el animal: " + e.getMessage());
         }
     }
 
