@@ -1,7 +1,14 @@
 package org.example.menus;
 
 import org.example.dao.AdoptanteDao;
-import org.example.dao.AdoptanteDao;
+import org.example.models.Adoptante;
+import org.example.utils.ExportadorJSON;
+import org.example.utils.ExportadorXML;
+
+import java.time.LocalDate;
+import java.util.List;
+
+import static org.example.utils.EntradaDatos.preguntar;
 
 public class MenuAdoptantes {
     private final AdoptanteDao adoptanteDao;
@@ -17,5 +24,189 @@ public class MenuAdoptantes {
         //fecha de registro y preferencias de adopción. Además, por cada adoptante se deberán
         //poder consultar sus solicitudes y adopciones. Posibilidad de exportar dichos datos
         //como fichero XML y JSON.
+
+        final String MENU = "1) Listado de adoptantes\n" +
+                "2) Alta de adoptante\n" +
+                "3) Baja de adoptante\n" +
+                "4) Modificación de adoptante\n" +
+                "5) Exportar datos a XML\n" +
+                "6) Exportar datos a JSON\n" +
+                "7) Volver al menú principal";
+
+        int accion = -1;
+        while (accion != 7) {
+            try {
+                accion = Integer.parseInt(preguntar("Elija una opción:\n" + MENU + "\n\nAcción: "));
+            } catch (NumberFormatException e) {
+                accion = -1;
+            }
+
+            switch (accion) {
+                case 1:
+                    listarAdoptantes();
+                    break;
+                case 2:
+                    alta();
+                    break;
+                case 3:
+                    baja();
+                    break;
+                case 4:
+                    modificar();
+                    break;
+                case 5:
+                    exportarXML();
+                    break;
+                case 6:
+                    exportarJSON();
+                    break;
+                case 7:
+                    // Volver al menú principal
+                    break;
+                default:
+                    System.out.println("Acción no válida");
+            }
+
+            System.out.println();
+        }
+    }
+
+    private Adoptante buscarAdoptante() {
+        Adoptante adoptante = null;
+        try {
+            int id = Integer.parseInt(preguntar("Introduzca el ID del adoptante: "));
+            adoptante = adoptanteDao.findById(id);
+        } catch (Exception e) {
+            System.out.println("Error al buscar el adoptante: " + e.getMessage());
+        }
+        return adoptante;
+    }
+
+    private Adoptante pedirDatosAdoptante() {
+        Adoptante adoptante = null;
+        try {
+            String dni = preguntar("DNI del adoptante (1234578X): ");
+            if (!dni.matches("^[0-9]{8}[A-Z]$")) {
+                System.out.println("DNI no válido");
+                return null;
+            }
+
+            String nombre = preguntar("Nombre del adoptante: ");
+            if (nombre.isEmpty()) {
+                System.out.println("El nombre no puede estar vacío");
+                return null;
+            }
+
+            String apellidos = preguntar("Apellidos del adoptante: ");
+            if (apellidos.isEmpty()) {
+                System.out.println("Los apellidos no pueden estar vacíos");
+                return null;
+            }
+
+            String telefono = preguntar("Teléfono de contacto: ");
+
+            String direccion = preguntar("Dirección del adoptante: ");
+
+            String email = preguntar("Email del adoptante: ");
+            if (!email.isEmpty() && !email.contains("@")) {
+                System.out.println("Deje el campo vacío o introduzca un email válido");
+                return null;
+            }
+
+            LocalDate fechaRegistro = LocalDate.parse(preguntar("Fecha de registro (YYYY-MM-DD): "));
+
+            String preferenciasAdopcion = preguntar("Preferencias de adopción: ");
+
+            adoptante = new Adoptante(dni, nombre, apellidos, telefono, direccion,
+                    email, fechaRegistro, preferenciasAdopcion);
+        } catch (Exception e) {
+//            throw new Exception(e);
+        }
+        return adoptante;
+    }
+
+    private void listarAdoptantes() {
+        List<Adoptante> adoptantes = adoptanteDao.findAll();
+        for (Adoptante adoptante : adoptantes) {
+            System.out.println(adoptante);
+        }
+    }
+
+    private void alta() {
+        Adoptante adoptante = pedirDatosAdoptante();
+        if (adoptante == null) {
+            System.out.println("Datos no válidos, no se puede dar de alta al adoptante");
+            return;
+        }
+
+        try {
+            adoptanteDao.create(adoptante);
+            System.out.println("Adoptante creado correctamente");
+        } catch (Exception e) {
+            System.out.println("Error al crear el adoptante: " + e.getMessage());
+        }
+    }
+
+    private void baja() {
+        // Se podrá optar por eliminar los documentos y/o por marcarlos como eliminados,
+        // teniendo en cuenta las referencias existentes entre las diferentes colecciones.
+        Adoptante adoptante = buscarAdoptante();
+        if (adoptante == null) {
+            System.out.println("Adoptante no encontrado");
+            return;
+        }
+
+        try {
+            adoptanteDao.delete(adoptante.getId());
+            System.out.println("Adoptante eliminado correctamente");
+        } catch (Exception e) {
+            System.out.println("Error al eliminar el adoptante: " + e.getMessage());
+        }
+    }
+
+    private void modificar() {
+        Adoptante adoptante = buscarAdoptante();
+        if (adoptante == null) {
+            System.out.println("Adoptante no encontrado");
+            return;
+        }
+
+        Adoptante datosAdoptante = pedirDatosAdoptante();
+        if (datosAdoptante == null) {
+            System.out.println("Datos no válidos, no se puede modificar el adoptante");
+            return;
+        }
+
+        adoptante.setDni(datosAdoptante.getDni());
+        adoptante.setNombre(datosAdoptante.getNombre());
+        adoptante.setApellidos(datosAdoptante.getApellidos());
+        adoptante.setTelefono(datosAdoptante.getTelefono());
+        adoptante.setDireccion(datosAdoptante.getDireccion());
+        adoptante.setEmail(datosAdoptante.getEmail());
+        adoptante.setFechaRegistro(datosAdoptante.getFechaRegistro());
+        adoptante.setPreferenciasAdopcion(datosAdoptante.getPreferenciasAdopcion());
+
+        try {
+            adoptanteDao.update(adoptante);
+            System.out.println("Adoptante modificado correctamente");
+        } catch (Exception e) {
+            System.out.println("Error al modificar el adoptante: " + e.getMessage());
+        }
+    }
+
+    private void exportarXML() {
+        if (ExportadorXML.exportar("adoptantes.xml", adoptanteDao.findAll(), Adoptante.class)) {
+            System.out.println("Exportado con éxito.");
+        } else {
+            System.out.println("Fallo al exportar.");
+        }
+    }
+
+    private void exportarJSON() {
+        if (ExportadorJSON.exportar("adoptantes.json", adoptanteDao.findAll())) {
+            System.out.println("Exportado con éxito.");
+        } else {
+            System.out.println("Fallo al exportar.");
+        }
     }
 }
