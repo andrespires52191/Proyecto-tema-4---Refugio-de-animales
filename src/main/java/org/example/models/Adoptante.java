@@ -6,6 +6,7 @@ public class Adoptante {
     //Adoptantes (DNI/NIE, nombre, apellidos, teléfono, dirección, email, fecha de registro y
     //preferencias de adopción).
 
+    String objectId;
     int id;
     String dni;
     String nombre;
@@ -25,6 +26,14 @@ public class Adoptante {
         this.email = email;
         this.fechaRegistro = fechaRegistro;
         this.preferenciasAdopcion = preferenciasAdopcion;
+    }
+
+    public String getObjectId() {
+        return objectId;
+    }
+
+    public void setObjectId(String objectId) {
+        this.objectId = objectId;
     }
 
     public int getId() {
@@ -97,5 +106,20 @@ public class Adoptante {
 
     public void setPreferenciasAdopcion(String preferenciasAdopcion) {
         this.preferenciasAdopcion = preferenciasAdopcion;
+    }
+
+    @Override
+    public String toString() {
+        return "Adoptante{" +
+                "id=" + id +
+                ", dni='" + dni + '\'' +
+                ", nombre='" + nombre + '\'' +
+                ", apellidos='" + apellidos + '\'' +
+                ", telefono='" + telefono + '\'' +
+                ", direccion='" + direccion + '\'' +
+                ", email='" + email + '\'' +
+                ", fechaRegistro=" + fechaRegistro +
+                ", preferenciasAdopcion='" + preferenciasAdopcion + '\'' +
+                '}';
     }
 }

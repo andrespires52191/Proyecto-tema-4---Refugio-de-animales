@@ -12,7 +12,7 @@ public class Adopcion {
     //se deberá poder registrar un seguimiento de las adopciones aprobadas. Posibilidad de
     //exportar dichos datos como fichero XML y JSON.
 
-    int id;
+    String objectId;
     Animal animal;
     Adoptante adoptante;
     LocalDate fechaSolicitud;
@@ -31,12 +31,12 @@ public class Adopcion {
         this.seguimiento = seguimiento;
     }
 
-    public int getId() {
-        return id;
+    public String getObjectId() {
+        return objectId;
     }
 
-    public void setId(int id) {
-        this.id = id;
+    public void setObjectId(String objectId) {
+        this.objectId = objectId;
     }
 
     public Animal getAnimal() {
@@ -93,5 +93,18 @@ public class Adopcion {
 
     public void setSeguimiento(String seguimiento) {
         this.seguimiento = seguimiento;
+    }
+
+    @Override
+    public String toString() {
+        return "Adopcion{" +
+                "seguimiento='" + seguimiento + '\'' +
+                ", observaciones='" + observaciones + '\'' +
+                ", estado=" + estado +
+                ", fechaResolucion=" + fechaResolucion +
+                ", fechaSolicitud=" + fechaSolicitud +
+                ", adoptante=" + adoptante +
+                ", animal=" + animal +
+                '}';
     }
 }

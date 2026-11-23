@@ -8,6 +8,7 @@ public class Refugio {
     //Refugio (visualización y modificación de los datos del refugio: razón social, CIF, dirección,
     //información de contacto...).
 
+    String objectId;
     String nombre;
     LocalDate fechaApertura;
     String informacionContacto;
@@ -22,6 +23,14 @@ public class Refugio {
         this.cif = cif;
         this.razonSocial = razonSocial;
         this.direccion = direccion;
+    }
+
+    public String getObjectId() {
+        return objectId;
+    }
+
+    public void setObjectId(String objectId) {
+        this.objectId = objectId;
     }
 
     public String getNombre() {
@@ -70,5 +79,17 @@ public class Refugio {
 
     public void setDireccion(String direccion) {
         this.direccion = direccion;
+    }
+
+    @Override
+    public String toString() {
+        return "Refugio{" +
+                "nombre='" + nombre + '\'' +
+                ", fechaApertura=" + fechaApertura +
+                ", informacionContacto='" + informacionContacto + '\'' +
+                ", cif='" + cif + '\'' +
+                ", razonSocial='" + razonSocial + '\'' +
+                ", direccion='" + direccion + '\'' +
+                '}';
     }
 }
