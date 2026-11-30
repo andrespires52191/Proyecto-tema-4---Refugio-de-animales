@@ -63,7 +63,7 @@ public class RegistroMedico {
     @Override
     public String toString() {
         return "RegistroMedico{" +
-                "objectId=" + objectId +
+                "objectId='" + objectId + '\'' +
                 ", animalId=" + animalId +
                 ", fechaInicio=" + fechaInicio +
                 ", fechaFin=" + fechaFin +
