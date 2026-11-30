@@ -43,7 +43,7 @@ public class App {
                     new MenuAdoptantes(adoptanteDao);
                     break;
                 case 4:
-                    new MenuAdopciones(adopcionDao);
+                    new MenuAdopciones(adopcionDao, animalDao, adoptanteDao);
                     break;
                 case 5:
                     new MenuMetadatos();

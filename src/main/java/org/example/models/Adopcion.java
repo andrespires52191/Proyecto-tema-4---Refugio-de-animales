@@ -13,17 +13,18 @@ public class Adopcion {
     //exportar dichos datos como fichero XML y JSON.
 
     String objectId;
-    Animal animal;
-    Adoptante adoptante;
+    int id;
+    int animalId;
+    int adoptanteId;
     LocalDate fechaSolicitud;
     LocalDate fechaResolucion;
     AdopcionEstado estado; // PENDIENTE, APROBADA, RECHAZADA
     String observaciones;
     String seguimiento;
 
-    public Adopcion(Animal animal, Adoptante adoptante, LocalDate fechaSolicitud, LocalDate fechaResolucion, AdopcionEstado estado, String observaciones, String seguimiento) {
-        this.animal = animal;
-        this.adoptante = adoptante;
+    public Adopcion(int animalId, int adoptanteId, LocalDate fechaSolicitud, LocalDate fechaResolucion, AdopcionEstado estado, String observaciones, String seguimiento) {
+        this.animalId = animalId;
+        this.adoptanteId = adoptanteId;
         this.fechaSolicitud = fechaSolicitud;
         this.fechaResolucion = fechaResolucion;
         this.estado = estado;
@@ -39,20 +40,28 @@ public class Adopcion {
         this.objectId = objectId;
     }
 
-    public Animal getAnimal() {
-        return animal;
+    public int getId() {
+        return id;
     }
 
-    public void setAnimal(Animal animal) {
-        this.animal = animal;
+    public void setId(int id) {
+        this.id = id;
     }
 
-    public Adoptante getAdoptante() {
-        return adoptante;
+    public int getAnimalId() {
+        return animalId;
     }
 
-    public void setAdoptante(Adoptante adoptante) {
-        this.adoptante = adoptante;
+    public void setAnimalId(int animalId) {
+        this.animalId = animalId;
+    }
+
+    public int getAdoptanteId() {
+        return adoptanteId;
+    }
+
+    public void setAdoptanteId(int adoptanteId) {
+        this.adoptanteId = adoptanteId;
     }
 
     public LocalDate getFechaSolicitud() {
@@ -98,13 +107,15 @@ public class Adopcion {
     @Override
     public String toString() {
         return "Adopcion{" +
-                "seguimiento='" + seguimiento + '\'' +
-                ", observaciones='" + observaciones + '\'' +
-                ", estado=" + estado +
-                ", fechaResolucion=" + fechaResolucion +
+                "objectId='" + objectId + '\'' +
+                ", id=" + id +
+                ", animalId=" + animalId +
+                ", adoptanteId=" + adoptanteId +
                 ", fechaSolicitud=" + fechaSolicitud +
-                ", adoptante=" + adoptante +
-                ", animal=" + animal +
+                ", fechaResolucion=" + fechaResolucion +
+                ", estado=" + estado +
+                ", observaciones='" + observaciones + '\'' +
+                ", seguimiento='" + seguimiento + '\'' +
                 '}';
     }
 }
