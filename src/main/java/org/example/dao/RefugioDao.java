@@ -4,6 +4,7 @@ import com.mongodb.client.MongoCollection;
 import org.bson.Document;
 import org.example.models.Refugio;
 import org.example.utils.DatabaseConnection;
+import org.example.utils.Logger;
 
 import java.time.LocalDate;
 
@@ -33,6 +34,7 @@ public class RefugioDao {
             refugio.setObjectId(doc.getObjectId("_id").toString());
             return refugio;
         } catch (Exception e) {
+            Logger.error(e);
             throw new Exception(e);
         }
     }
@@ -49,7 +51,8 @@ public class RefugioDao {
 
             return doc;
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            Logger.error(e);
+            throw new Exception(e);
         }
     }
 
@@ -62,7 +65,7 @@ public class RefugioDao {
         try {
             refugio = asRefugio(doc);
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            Logger.error(e);
         }
         return refugio;
     }
@@ -75,7 +78,8 @@ public class RefugioDao {
             getCollection().deleteMany(new Document());
             getCollection().insertOne(doc);
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            Logger.error(e);
+            throw new Exception(e);
         }
     }
 }

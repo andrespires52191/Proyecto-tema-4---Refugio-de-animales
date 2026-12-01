@@ -5,6 +5,7 @@ import org.bson.Document;
 import org.example.models.Animal;
 import org.example.models.RegistroMedico;
 import org.example.utils.DatabaseConnection;
+import org.example.utils.Logger;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -30,6 +31,7 @@ public class RegistroMedicoDao extends Dao {
                     .append("comentarios", registroMedico.getComentarios());
             return doc;
         } catch (Exception e) {
+            Logger.error(e);
             throw new Exception(e);
         }
     }
@@ -44,6 +46,7 @@ public class RegistroMedicoDao extends Dao {
             );
             return registro;
         } catch (Exception e) {
+            Logger.error(e);
             throw new Exception(e);
         }
     }
@@ -55,7 +58,7 @@ public class RegistroMedicoDao extends Dao {
                 lista.add(asRegistroMedico(doc));
             }
         } catch (Exception e) {
-            //throw new Exception(e);
+            Logger.error(e);
         }
         return lista;
     }
@@ -67,7 +70,7 @@ public class RegistroMedicoDao extends Dao {
                 historial.add(asRegistroMedico(doc));
             }
         } catch (Exception e) {
-//            throw new Exception(e);
+            Logger.error(e);
         }
         return historial;
     }
@@ -77,6 +80,7 @@ public class RegistroMedicoDao extends Dao {
             Document doc = asDocument(registro);
             getCollection().insertOne(doc);
         } catch (Exception e) {
+            Logger.error(e);
             throw new Exception(e);
         }
     }
@@ -86,6 +90,7 @@ public class RegistroMedicoDao extends Dao {
             Document doc = asDocument(registro);
             getCollection().replaceOne(new Document("_id", registro.getObjectId()), doc);
         } catch (Exception e) {
+            Logger.error(e);
             throw new Exception(e);
         }
     }
@@ -94,6 +99,7 @@ public class RegistroMedicoDao extends Dao {
         try {
             getCollection().deleteOne(new Document("_id", registroMedicoObjectId));
         } catch (Exception e) {
+            Logger.error(e);
             throw new Exception(e);
         }
     }

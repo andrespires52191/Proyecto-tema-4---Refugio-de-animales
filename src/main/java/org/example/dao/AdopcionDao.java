@@ -7,6 +7,7 @@ import org.example.models.AdopcionEstado;
 import org.example.models.Adoptante;
 import org.example.models.Animal;
 import org.example.utils.DatabaseConnection;
+import org.example.utils.Logger;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -48,6 +49,7 @@ public class AdopcionDao extends Dao {
             adopcion.setId(doc.getInteger("id"));
             return adopcion;
         } catch (Exception e) {
+            Logger.error(e);
             throw new Exception(e);
         }
     }
@@ -69,6 +71,7 @@ public class AdopcionDao extends Dao {
                     .append("seguimiento", adopcion.getSeguimiento());
             return doc;
         } catch (Exception e) {
+            Logger.error(e);
             throw new Exception(e);
         }
     }
@@ -80,7 +83,7 @@ public class AdopcionDao extends Dao {
                 lista.add(asAdopcion(doc));
             }
         } catch (Exception e) {
-            //throw new Exception(e);
+            Logger.error(e);
         }
         return lista;
     }
@@ -94,7 +97,7 @@ public class AdopcionDao extends Dao {
         try {
             adopcion = asAdopcion(doc);
         } catch (Exception e) {
-            //throw new Exception(e);
+            Logger.error(e);
         }
         return adopcion;
     }
@@ -106,7 +109,7 @@ public class AdopcionDao extends Dao {
                 lista.add(asAdopcion(doc));
             }
         } catch (Exception e) {
-            //throw new Exception(e);
+            Logger.error(e);
         }
         return lista;
     }
@@ -118,7 +121,7 @@ public class AdopcionDao extends Dao {
                 lista.add(asAdopcion(doc));
             }
         } catch (Exception e) {
-            //throw new Exception(e);
+            Logger.error(e);
         }
         return lista;
     }
@@ -130,7 +133,7 @@ public class AdopcionDao extends Dao {
                 lista.add(asAdopcion(doc));
             }
         } catch (Exception e) {
-            //throw new Exception(e);
+            Logger.error(e);
         }
         return lista;
     }
@@ -156,6 +159,7 @@ public class AdopcionDao extends Dao {
             Document doc = asDocument(adopcion);
             getCollection().replaceOne(new Document("id", adopcion.getId()), doc);
         } catch (Exception e) {
+            Logger.error(e);
             throw new Exception(e);
         }
     }
@@ -164,6 +168,7 @@ public class AdopcionDao extends Dao {
         try {
             getCollection().deleteOne(new Document("id", adopcionId));
         } catch (Exception e) {
+            Logger.error(e);
             throw new Exception(e);
         }
     }

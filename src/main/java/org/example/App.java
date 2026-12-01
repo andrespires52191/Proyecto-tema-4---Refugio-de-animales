@@ -2,11 +2,15 @@ package org.example;
 
 import org.example.dao.*;
 import org.example.menus.*;
+import org.example.utils.Logger;
 
 import static org.example.utils.EntradaDatos.preguntar;
 
 public class App {
     public static void main(String[] args) {
+        // Arrancar logger para recopilar errores sin interferir con la salida de los menús.
+        Logger.iniciar();
+        
         menuPrincipal();
     }
 

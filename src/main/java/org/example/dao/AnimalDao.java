@@ -5,6 +5,7 @@ import org.bson.Document;
 import org.example.models.Animal;
 import org.example.models.AnimalEstado;
 import org.example.utils.DatabaseConnection;
+import org.example.utils.Logger;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -42,6 +43,7 @@ public class AnimalDao extends Dao {
             animal.setId(doc.getInteger("id"));
             return animal;
         } catch (Exception e) {
+            Logger.error(e);
             throw new Exception(e);
         }
     }
@@ -60,6 +62,7 @@ public class AnimalDao extends Dao {
                     .append("estado", animal.getEstado().toString());
             return doc;
         } catch (Exception e) {
+            Logger.error(e);
             throw new Exception(e);
         }
     }
@@ -71,7 +74,7 @@ public class AnimalDao extends Dao {
                 lista.add(asAnimal(doc));
             }
         } catch (Exception e) {
-            //throw new Exception(e);
+            Logger.error(e);
         }
         return lista;
     }
@@ -85,7 +88,7 @@ public class AnimalDao extends Dao {
         try {
             animal = asAnimal(doc);
         } catch (Exception e) {
-            //throw new Exception(e);
+            Logger.error(e);
         }
         return animal;
     }
@@ -102,6 +105,7 @@ public class AnimalDao extends Dao {
             Document doc = asDocument(animal);
             getCollection().insertOne(doc);
         } catch (Exception e) {
+            Logger.error(e);
             throw new Exception(e);
         }
     }
@@ -111,6 +115,7 @@ public class AnimalDao extends Dao {
             Document doc = asDocument(animal);
             getCollection().replaceOne(new Document("id", animal.getId()), doc);
         } catch (Exception e) {
+            Logger.error(e);
             throw new Exception(e);
         }
     }
@@ -119,6 +124,7 @@ public class AnimalDao extends Dao {
         try {
             getCollection().deleteOne(new Document("id", animalId));
         } catch (Exception e) {
+            Logger.error(e);
             throw new Exception(e);
         }
     }

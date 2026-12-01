@@ -4,6 +4,7 @@ import com.mongodb.client.MongoCollection;
 import org.bson.Document;
 import org.example.models.Adoptante;
 import org.example.utils.DatabaseConnection;
+import org.example.utils.Logger;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -41,6 +42,7 @@ public class AdoptanteDao extends Dao {
             adoptante.setId(doc.getInteger("id"));
             return adoptante;
         } catch (Exception e) {
+            Logger.error(e);
             throw new Exception(e);
         }
     }
@@ -59,6 +61,7 @@ public class AdoptanteDao extends Dao {
                     .append("preferenciasAdopcion", adoptante.getPreferenciasAdopcion());
             return doc;
         } catch (Exception e) {
+            Logger.error(e);
             throw new Exception(e);
         }
     }
@@ -70,7 +73,7 @@ public class AdoptanteDao extends Dao {
                 lista.add(asAdoptante(doc));
             }
         } catch (Exception e) {
-            //throw new Exception(e);
+            Logger.error(e);
         }
         return lista;
     }
@@ -84,7 +87,7 @@ public class AdoptanteDao extends Dao {
         try {
             adoptante = asAdoptante(doc);
         } catch (Exception e) {
-            //throw new Exception(e);
+            Logger.error(e);
         }
         return adoptante;
     }
@@ -101,6 +104,7 @@ public class AdoptanteDao extends Dao {
             Document doc = asDocument(adoptante);
             getCollection().insertOne(doc);
         } catch (Exception e) {
+            Logger.error(e);
             throw new Exception(e);
         }
     }
@@ -110,6 +114,7 @@ public class AdoptanteDao extends Dao {
             Document doc = asDocument(adoptante);
             getCollection().replaceOne(new Document("id", adoptante.getId()), doc);
         } catch (Exception e) {
+            Logger.error(e);
             throw new Exception(e);
         }
     }
@@ -118,6 +123,7 @@ public class AdoptanteDao extends Dao {
         try {
             getCollection().deleteOne(new Document("id", adoptanteId));
         } catch (Exception e) {
+            Logger.error(e);
             throw new Exception(e);
         }
     }
