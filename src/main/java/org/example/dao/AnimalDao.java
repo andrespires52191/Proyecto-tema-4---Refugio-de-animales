@@ -93,6 +93,42 @@ public class AnimalDao extends Dao {
         return animal;
     }
 
+    public List<Animal> findByNombre(String nombre) {
+        List<Animal> lista = new ArrayList<>();
+        try {
+            for (Document doc : getCollection().find(new Document("nombre", nombre))) {
+                lista.add(asAnimal(doc));
+            }
+        } catch (Exception e) {
+            Logger.error(e);
+        }
+        return lista;
+    }
+
+    public List<Animal> findByRaza(String raza) {
+        List<Animal> lista = new ArrayList<>();
+        try {
+            for (Document doc : getCollection().find(new Document("raza", raza))) {
+                lista.add(asAnimal(doc));
+            }
+        } catch (Exception e) {
+            Logger.error(e);
+        }
+        return lista;
+    }
+
+    public List<Animal> findByEstado(AnimalEstado estado) {
+        List<Animal> lista = new ArrayList<>();
+        try {
+            for (Document doc : getCollection().find(new Document("estado", estado.toString()))) {
+                lista.add(asAnimal(doc));
+            }
+        } catch (Exception e) {
+            Logger.error(e);
+        }
+        return lista;
+    }
+
     public void create(Animal animal) throws Exception {
         try {
             // Asignar un ID único antes de insertarlo.

@@ -251,7 +251,7 @@ public class MenuAdopciones {
             adopcion = new Adopcion(animal.getId(), adoptante.getId(), fechaSolicitud,
                     fechaResolucion, estado, observaciones, seguimiento);
         } catch (Exception e) {
-//            throw new Exception(e);
+            System.out.println("Error al introducir los datos de la adopción: " + e.getMessage());
         }
         return adopcion;
     }

@@ -30,15 +30,18 @@ public class MenuAdoptantes {
         //como fichero XML y JSON.
 
         final String MENU = "1) Listado de adoptantes\n" +
-                "2) Alta de adoptante\n" +
-                "3) Baja de adoptante\n" +
-                "4) Modificación de adoptante\n" +
-                "5) Exportar datos a XML\n" +
-                "6) Exportar datos a JSON\n" +
-                "7) Volver al menú principal";
+                "2) Consultar adoptante por DNI\n" +
+                "3) Consultar adoptante por nombre\n" +
+                "4) Consultar adoptante por apellidos\n" +
+                "5) Alta de adoptante\n" +
+                "6) Baja de adoptante\n" +
+                "7) Modificación de adoptante\n" +
+                "8) Exportar datos a XML\n" +
+                "9) Exportar datos a JSON\n" +
+                "10) Volver al menú principal";
 
         int accion = -1;
-        while (accion != 7) {
+        while (accion != 10) {
             try {
                 accion = Integer.parseInt(preguntar("Elija una opción:\n" + MENU + "\n\nAcción: "));
             } catch (NumberFormatException e) {
@@ -50,21 +53,30 @@ public class MenuAdoptantes {
                     listarAdoptantes();
                     break;
                 case 2:
-                    alta();
+                    consultarPorDNI();
                     break;
                 case 3:
-                    baja();
+                    consultarPorNombre();
                     break;
                 case 4:
-                    modificar();
+                    consultarPorApellidos();
                     break;
                 case 5:
-                    exportarXML();
+                    alta();
                     break;
                 case 6:
-                    exportarJSON();
+                    baja();
                     break;
                 case 7:
+                    modificar();
+                    break;
+                case 8:
+                    exportarXML();
+                    break;
+                case 9:
+                    exportarJSON();
+                    break;
+                case 10:
                     // Volver al menú principal
                     break;
                 default:
@@ -138,7 +150,7 @@ public class MenuAdoptantes {
             adoptante = new Adoptante(dni, nombre, apellidos, telefono, direccion,
                     email, fechaRegistro, preferenciasAdopcion);
         } catch (Exception e) {
-//            throw new Exception(e);
+            System.out.println("Error al introducir los datos del adoptante: " + e.getMessage());
         }
         return adoptante;
     }
@@ -149,6 +161,58 @@ public class MenuAdoptantes {
             System.out.println("Aún no hay adoptantes registrados");
         } else {
             System.out.println("Adoptantes registrados en el refugio:");
+            for (Adoptante adoptante : adoptantes) {
+                System.out.println(adoptante);
+            }
+        }
+    }
+
+    private void consultarPorDNI() {
+        String dni = preguntar("Introduzca el DNI del adoptante (obligatorio): ").toUpperCase();
+        if (!dni.matches("^[0-9]{8}[A-Z]$")) {
+            System.out.println("DNI no válido");
+            return;
+        }
+
+        Adoptante adoptante = adoptanteDao.findByDNI(dni);
+        if (adoptante == null) {
+            System.out.println("No se ha encontrado ningún adoptante con ese DNI");
+        } else {
+            System.out.println("Adoptante encontrado:");
+            System.out.println(adoptante);
+        }
+    }
+
+    private void consultarPorNombre() {
+        String nombre = preguntar("Introduzca el nombre del adoptante (obligatorio): ");
+        if (nombre.isEmpty()) {
+            System.out.println("El nombre no puede estar vacío");
+            return;
+        }
+
+        List<Adoptante> adoptantes = adoptanteDao.findByNombre(nombre);
+        if (adoptantes.isEmpty()) {
+            System.out.println("No se han encontrado adoptantes con ese nombre");
+        } else {
+            System.out.println("Adoptantes encontrados:");
+            for (Adoptante adoptante : adoptantes) {
+                System.out.println(adoptante);
+            }
+        }
+    }
+
+    private void consultarPorApellidos() {
+        String apellidos = preguntar("Introduzca los apellidos del adoptante (obligatorio): ");
+        if (apellidos.isEmpty()) {
+            System.out.println("Los apellidos no pueden estar vacíos");
+            return;
+        }
+
+        List<Adoptante> adoptantes = adoptanteDao.findByApellidos(apellidos);
+        if (adoptantes.isEmpty()) {
+            System.out.println("No se han encontrado adoptantes con esos apellidos");
+        } else {
+            System.out.println("Adoptantes encontrados:");
             for (Adoptante adoptante : adoptantes) {
                 System.out.println(adoptante);
             }

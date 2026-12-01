@@ -92,6 +92,43 @@ public class AdoptanteDao extends Dao {
         return adoptante;
     }
 
+    public Adoptante findByDNI(String dni) {
+        Adoptante adoptante = null;
+        try {
+            Document doc = getCollection().find(new Document("dni", dni)).first();
+            if (doc != null) {
+                adoptante = asAdoptante(doc);
+            }
+        } catch (Exception e) {
+            Logger.error(e);
+        }
+        return adoptante;
+    }
+
+    public List<Adoptante> findByNombre(String nombre) {
+        List<Adoptante> lista = new ArrayList<>();
+        try {
+            for (Document doc : getCollection().find(new Document("nombre", nombre))) {
+                lista.add(asAdoptante(doc));
+            }
+        } catch (Exception e) {
+            Logger.error(e);
+        }
+        return lista;
+    }
+
+    public List<Adoptante> findByApellidos(String apellidos) {
+        List<Adoptante> lista = new ArrayList<>();
+        try {
+            for (Document doc : getCollection().find(new Document("apellidos", apellidos))) {
+                lista.add(asAdoptante(doc));
+            }
+        } catch (Exception e) {
+            Logger.error(e);
+        }
+        return lista;
+    }
+
     public void create(Adoptante adoptante) throws Exception {
         try {
             // Asignar un ID único antes de insertarlo.
