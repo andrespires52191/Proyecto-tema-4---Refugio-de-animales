@@ -74,7 +74,7 @@ public class MenuRefugio {
         System.out.println();
         System.out.println("Introduzca los nuevos datos: ");
 
-        String nombre = preguntar("Nombre: ");
+        String nombre = preguntar("Nombre (obligatorio): ");
         if (nombre.isEmpty()) {
             System.out.println("El nombre no puede estar vacío.");
             return;
@@ -86,24 +86,24 @@ public class MenuRefugio {
             System.out.println("Formato de fecha no válido.");
             return;
         }
-        String informacionContacto = preguntar("Información de contacto: ");
-        if (informacionContacto.isEmpty()) {
-            System.out.println("La información de contacto no puede estar vacía.");
-            return;
-        }
-        String cif = preguntar("CIF: ");
+        String cif = preguntar("CIF (obligatorio): ");
         if (cif.isEmpty()) {
             System.out.println("El CIF no puede estar vacío.");
             return;
         }
-        String razonSocial = preguntar("Razón social: ");
+        String razonSocial = preguntar("Razón social (obligatorio): ");
         if (razonSocial.isEmpty()) {
             System.out.println("La razón social no puede estar vacía.");
             return;
         }
-        String direccion = preguntar("Dirección: ");
+        String direccion = preguntar("Dirección (obligatorio): ");
         if (direccion.isEmpty()) {
             System.out.println("La dirección no puede estar vacía.");
+            return;
+        }
+        String informacionContacto = preguntar("Información de contacto (obligatorio): ");
+        if (informacionContacto.isEmpty()) {
+            System.out.println("La información de contacto no puede estar vacía.");
             return;
         }
 

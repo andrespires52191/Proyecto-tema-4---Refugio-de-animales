@@ -72,9 +72,12 @@ public class MenuAdoptantes {
     }
 
     private Adoptante buscarAdoptante() {
+        listarAdoptantes();
+        System.out.println();
+
         Adoptante adoptante = null;
         try {
-            int id = Integer.parseInt(preguntar("Introduzca el ID del adoptante: "));
+            int id = Integer.parseInt(preguntar("Introduzca el ID del adoptante (obligatorio): "));
             adoptante = adoptanteDao.findById(id);
         } catch (Exception e) {
             System.out.println("Error al buscar el adoptante: " + e.getMessage());
@@ -83,39 +86,50 @@ public class MenuAdoptantes {
     }
 
     private Adoptante pedirDatosAdoptante() {
+        listarAdoptantes();
+        System.out.println();
+
         Adoptante adoptante = null;
         try {
-            String dni = preguntar("DNI del adoptante (1234578X): ");
+            String dni = preguntar("DNI del adoptante (12345678X): ").toUpperCase();
             if (!dni.matches("^[0-9]{8}[A-Z]$")) {
                 System.out.println("DNI no válido");
                 return null;
             }
 
-            String nombre = preguntar("Nombre del adoptante: ");
+            String nombre = preguntar("Nombre del adoptante (obligatorio): ");
             if (nombre.isEmpty()) {
                 System.out.println("El nombre no puede estar vacío");
                 return null;
             }
 
-            String apellidos = preguntar("Apellidos del adoptante: ");
+            String apellidos = preguntar("Apellidos del adoptante (obligatorio): ");
             if (apellidos.isEmpty()) {
                 System.out.println("Los apellidos no pueden estar vacíos");
                 return null;
             }
 
-            String telefono = preguntar("Teléfono de contacto: ");
+            String telefono = preguntar("Teléfono de contacto (obligatorio): ");
+            if (telefono.isEmpty()) {
+                System.out.println("El teléfono no puede estar vacío");
+                return null;
+            }
 
-            String direccion = preguntar("Dirección del adoptante: ");
+            String direccion = preguntar("Dirección del adoptante (obligatorio): ");
+            if (direccion.isEmpty()) {
+                System.out.println("La dirección no puede estar vacía");
+                return null;
+            }
 
-            String email = preguntar("Email del adoptante: ");
-            if (!email.isEmpty() && !email.contains("@")) {
-                System.out.println("Deje el campo vacío o introduzca un email válido");
+            String email = preguntar("Email del adoptante (_@_): ");
+            if (!email.contains("@")) {
+                System.out.println("Introduzca un email válido");
                 return null;
             }
 
             LocalDate fechaRegistro = LocalDate.parse(preguntar("Fecha de registro (YYYY-MM-DD): "));
 
-            String preferenciasAdopcion = preguntar("Preferencias de adopción: ");
+            String preferenciasAdopcion = preguntar("Preferencias de adopción (opcional): ");
 
             adoptante = new Adoptante(dni, nombre, apellidos, telefono, direccion,
                     email, fechaRegistro, preferenciasAdopcion);
@@ -127,8 +141,13 @@ public class MenuAdoptantes {
 
     private void listarAdoptantes() {
         List<Adoptante> adoptantes = adoptanteDao.findAll();
-        for (Adoptante adoptante : adoptantes) {
-            System.out.println(adoptante);
+        if (adoptantes.isEmpty()) {
+            System.out.println("Aún no hay adoptantes registrados");
+        } else {
+            System.out.println("Adoptantes registrados en el refugio:");
+            for (Adoptante adoptante : adoptantes) {
+                System.out.println(adoptante);
+            }
         }
     }
 

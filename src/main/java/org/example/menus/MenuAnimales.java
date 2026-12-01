@@ -79,9 +79,12 @@ public class MenuAnimales {
     }
 
     private Animal buscarAnimal() {
+        listarAnimales();
+        System.out.println();
+
         Animal animal = null;
         try {
-            int id = Integer.parseInt(preguntar("Introduzca el ID del animal: "));
+            int id = Integer.parseInt(preguntar("Introduzca el ID del animal (obligatorio): "));
             animal = animalDao.findById(id);
         } catch (Exception e) {
             System.out.println("Error al buscar el animal: " + e.getMessage());
@@ -90,19 +93,34 @@ public class MenuAnimales {
     }
 
     private Animal pedirDatosAnimal() {
+        listarAnimales();
+        System.out.println();
+
         Animal animal = null;
         try {
-            String nombre = preguntar("Nombre del animal: ");
+            String nombre = preguntar("Nombre del animal (obligatorio): ");
             if (nombre.isEmpty()) {
                 System.out.println("El nombre no puede estar vacío");
                 return null;
             }
 
-            String especie = preguntar("Especie del animal: ");
+            String especie = preguntar("Especie del animal (obligatorio): ");
+            if (especie.isEmpty()) {
+                System.out.println("La especie no puede estar vacía");
+                return null;
+            }
 
-            String raza = preguntar("Raza del animal: ");
+            String raza = preguntar("Raza del animal (obligatorio): ");
+            if (raza.isEmpty()) {
+                System.out.println("La raza no puede estar vacía");
+                return null;
+            }
 
             int edad = Integer.parseInt(preguntar("Edad del animal: "));
+            if (edad < 0) {
+                System.out.println("Error: La edad no puede ser negativa.");
+                return null;
+            }
 
             String sexo = preguntar("Sexo del animal (M/H): ").toUpperCase();
             if (!sexo.equals("M") && !sexo.equals("H")) {
@@ -110,7 +128,7 @@ public class MenuAnimales {
                 return null;
             }
 
-            String descripcion = preguntar("Descripción del animal: ");
+            String descripcion = preguntar("Descripción del animal (opcional): ");
 
             LocalDate fechaIngreso = LocalDate.parse(preguntar("Fecha de ingreso (YYYY-MM-DD): "));
 
@@ -118,15 +136,20 @@ public class MenuAnimales {
 
             animal = new Animal(nombre, especie, raza, edad, sexo, descripcion, fechaIngreso, estado);
         } catch (Exception e) {
-//            throw new Exception(e);
+            System.out.println("Error al pedir los datos del animal: " + e.getMessage());
         }
         return animal;
     }
 
     private void listarAnimales() {
         List<Animal> animales = animalDao.findAll();
-        for (Animal animal : animales) {
-            System.out.println(animal);
+        if (animales.isEmpty()) {
+            System.out.println("Aún no hay animales registrados");
+        } else {
+            System.out.println("Animales registrados en el refugio:");
+            for (Animal animal : animales) {
+                System.out.println(animal);
+            }
         }
     }
 
@@ -204,6 +227,7 @@ public class MenuAnimales {
             System.out.println("Aún no hay registros médicos para este animal");
             return;
         }
+
         for (RegistroMedico registro : historial) {
             System.out.println(registro);
         }
@@ -219,7 +243,11 @@ public class MenuAnimales {
         try {
             LocalDate fechaInicio = LocalDate.parse(preguntar("Fecha de inicio (YYYY-MM-DD): "));
             LocalDate fechaFin = LocalDate.parse(preguntar("Fecha de fin (YYYY-MM-DD): "));
-            String comentarios = preguntar("Comentarios: ");
+            String comentarios = preguntar("Comentarios (obligatorio): ");
+            if (comentarios.isEmpty()) {
+                System.out.println("Los comentarios no pueden estar vacíos");
+                return;
+            }
 
             RegistroMedico registro = new RegistroMedico(animal.getId(), fechaInicio, fechaFin, comentarios);
             registroMedicoDao.create(registro);

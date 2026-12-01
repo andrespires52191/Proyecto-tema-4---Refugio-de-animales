@@ -37,7 +37,7 @@ public class MenuAdopciones {
                 "2) Consultar solicitudes por estado\n" +
                 "3) Consultar solicitudes por animal\n" +
                 "4) Consultar solicitudes por adoptante\n" +
-                "5) Crear solicitar de adopción\n" +
+                "5) Crear solicitud de adopción\n" +
                 "6) Modificar solicitud de adopción\n" +
                 "7) Eliminar solicitud de adopción\n" +
                 "8) Exportar datos a XML\n" +
@@ -92,9 +92,12 @@ public class MenuAdopciones {
     }
 
     private Adopcion buscarAdopcion() {
+        listarAdopciones();
+        System.out.println();
+
         Adopcion adopcion = null;
         try {
-            int id = Integer.parseInt(preguntar("Introduzca el ID de la adopción: "));
+            int id = Integer.parseInt(preguntar("Introduzca el ID de la adopción (obligatorio): "));
             adopcion = adopcionDao.findById(id);
         } catch (Exception e) {
             System.out.println("Error al buscar la adopción: " + e.getMessage());
@@ -103,9 +106,20 @@ public class MenuAdopciones {
     }
 
     private Animal buscarAnimal() {
+        List<Animal> animales = animalDao.findAll();
+        if (animales.isEmpty()) {
+            System.out.println("Aún no hay animales registrados");
+        } else {
+            System.out.println("Animales registrados en el refugio:");
+            for (Animal animal : animales) {
+                System.out.println(animal);
+            }
+        }
+        System.out.println();
+
         Animal animal = null;
         try {
-            int id = Integer.parseInt(preguntar("Introduzca el ID del animal: "));
+            int id = Integer.parseInt(preguntar("Introduzca el ID del animal (obligatorio): "));
             animal = animalDao.findById(id);
         } catch (Exception e) {
             System.out.println("Error al buscar el animal: " + e.getMessage());
@@ -114,9 +128,20 @@ public class MenuAdopciones {
     }
 
     private Adoptante buscarAdoptante() {
+        List<Adoptante> adoptantes = adoptanteDao.findAll();
+        if (adoptantes.isEmpty()) {
+            System.out.println("Aún no hay adoptantes registrados");
+        } else {
+            System.out.println("Adoptantes registrados en el refugio:");
+            for (Adoptante adoptante : adoptantes) {
+                System.out.println(adoptante);
+            }
+        }
+        System.out.println();
+
         Adoptante adoptante = null;
         try {
-            int id = Integer.parseInt(preguntar("Introduzca el ID del adoptante: "));
+            int id = Integer.parseInt(preguntar("Introduzca el ID del adoptante (obligatorio): "));
             adoptante = adoptanteDao.findById(id);
         } catch (Exception e) {
             System.out.println("Error al buscar el adoptante: " + e.getMessage());
@@ -128,10 +153,11 @@ public class MenuAdopciones {
         List<Adopcion> adopciones = adopcionDao.findAll();
         if (adopciones.isEmpty()) {
             System.out.println("Aún no hay solicitudes de adopción");
-            return;
-        }
-        for (Adopcion adopcion : adopciones) {
-            System.out.println(adopcion);
+        } else {
+            System.out.println("Solicitudes de adopción registradas en el refugio:");
+            for (Adopcion adopcion : adopciones) {
+                System.out.println(adopcion);
+            }
         }
     }
 
@@ -188,6 +214,9 @@ public class MenuAdopciones {
     }
 
     private Adopcion pedirDatosAdopcion() {
+        listarAdopciones();
+        System.out.println();
+
         Adopcion adopcion = null;
         try {
             Animal animal = buscarAnimal();
@@ -215,9 +244,9 @@ public class MenuAdopciones {
                 }
             }
 
-            String observaciones = preguntar("Observaciones: ");
+            String observaciones = preguntar("Observaciones (opcional): ");
 
-            String seguimiento = preguntar("Seguimiento de la adopción: ");
+            String seguimiento = preguntar("Seguimiento de la adopción (opcional): ");
 
             adopcion = new Adopcion(animal.getId(), adoptante.getId(), fechaSolicitud,
                     fechaResolucion, estado, observaciones, seguimiento);
