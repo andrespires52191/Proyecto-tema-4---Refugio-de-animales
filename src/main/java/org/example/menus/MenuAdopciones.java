@@ -301,8 +301,6 @@ public class MenuAdopciones {
     }
 
     private void eliminarSolicitud() {
-        // Se podrá optar por eliminar los documentos y/o por marcarlos como eliminados,
-        // teniendo en cuenta las referencias existentes entre las diferentes colecciones.
         Adopcion adopcion = buscarAdopcion();
         if (adopcion == null) {
             System.out.println("Adopción no encontrada");

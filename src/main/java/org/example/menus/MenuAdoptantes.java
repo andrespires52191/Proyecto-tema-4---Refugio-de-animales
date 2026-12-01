@@ -1,6 +1,8 @@
 package org.example.menus;
 
+import org.example.dao.AdopcionDao;
 import org.example.dao.AdoptanteDao;
+import org.example.models.Adopcion;
 import org.example.models.Adoptante;
 import org.example.utils.ExportadorJSON;
 import org.example.utils.ExportadorXML;
@@ -12,9 +14,11 @@ import static org.example.utils.EntradaDatos.preguntar;
 
 public class MenuAdoptantes {
     private final AdoptanteDao adoptanteDao;
+    private final AdopcionDao adopcionDao;
 
-    public MenuAdoptantes(AdoptanteDao adoptanteDao) {
+    public MenuAdoptantes(AdoptanteDao adoptanteDao, AdopcionDao adopcionDao) {
         this.adoptanteDao = adoptanteDao;
+        this.adopcionDao = adopcionDao;
 
         //Gestión de los adoptantes (altas, bajas, modificaciones, visualización de los adoptantes y
         //consulta de sus solicitudes y adopciones).
@@ -176,7 +180,14 @@ public class MenuAdoptantes {
         }
 
         try {
+            // Eliminar adopciones asociadas al adoptante antes de eliminarlo
+            for (Adopcion adopcion : adopcionDao.findByAdoptante(adoptante)) {
+                adopcionDao.delete(adopcion.getId());
+            }
+
+            // Eliminar el adoptante
             adoptanteDao.delete(adoptante.getId());
+
             System.out.println("Adoptante eliminado correctamente");
         } catch (Exception e) {
             System.out.println("Error al eliminar el adoptante: " + e.getMessage());

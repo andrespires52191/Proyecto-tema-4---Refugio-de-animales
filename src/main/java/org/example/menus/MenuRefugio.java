@@ -53,7 +53,7 @@ public class MenuRefugio {
     }
 
     private void visualizarDatos() {
-        Refugio refugio = refugioDao.leerDatos();
+        Refugio refugio = refugioDao.leerDatosRefugio();
         if (refugio == null) {
             System.out.println("Todavía no hay datos del refugio.");
             return;
@@ -110,7 +110,7 @@ public class MenuRefugio {
         Refugio refugio = new Refugio(nombre, fechaApertura, informacionContacto, cif, razonSocial, direccion);
 
         try {
-            refugioDao.modificarRefugio(refugio);
+            refugioDao.modificarDatosRefugio(refugio);
             System.out.println("Datos del refugio actualizados correctamente.");
         } catch (Exception e) {
             System.out.println("Error al actualizar los datos del refugio: " + e.getMessage());

@@ -6,17 +6,18 @@ import org.example.utils.DatabaseConnection;
 
 abstract public class Dao {
     protected MongoCollection<Document> getCounters() {
+        // Tabla para poder autoincrementar los ID de las nuevas inserciones.
         return DatabaseConnection.getInstance().getDatabase().getCollection("Counters");
     }
 
     protected int getNextId(Document filter) {
-        int id = 0;
-
         // Usar la colección de contadores
         MongoCollection<Document> counters = getCounters();
 
         // Obtener el siguiente valor del contador
         Document counterDoc = counters.find(filter).first();
+
+        int id = 0;
         if (counterDoc == null) {
             // Crear el contador si no existe
             counters.insertOne(filter.append("seq", 1));

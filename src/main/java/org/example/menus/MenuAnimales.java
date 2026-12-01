@@ -1,7 +1,9 @@
 package org.example.menus;
 
+import org.example.dao.AdopcionDao;
 import org.example.dao.AnimalDao;
 import org.example.dao.RegistroMedicoDao;
+import org.example.models.Adopcion;
 import org.example.models.Animal;
 import org.example.models.AnimalEstado;
 import org.example.models.RegistroMedico;
@@ -16,10 +18,12 @@ import static org.example.utils.EntradaDatos.preguntar;
 public class MenuAnimales {
     private final AnimalDao animalDao;
     private final RegistroMedicoDao registroMedicoDao;
+    private final AdopcionDao adopcionDao;
 
-    public MenuAnimales(AnimalDao animalDao, RegistroMedicoDao registroMedicoDao) {
+    public MenuAnimales(AnimalDao animalDao, RegistroMedicoDao registroMedicoDao, AdopcionDao adopcionDao) {
         this.animalDao = animalDao;
         this.registroMedicoDao = registroMedicoDao;
+        this.adopcionDao = adopcionDao;
 
         //Gestión de los animales (altas, bajas, modificaciones, visualización de los animales y sus
         //características, consulta del historial médico).
@@ -178,7 +182,20 @@ public class MenuAnimales {
         }
 
         try {
+            // Eliminar adopciones asociadas al animal antes de eliminarlo
+            for (Adopcion adopcion : adopcionDao.findByAnimal(animal)) {
+                adopcionDao.delete(adopcion.getId());
+            }
+
+            // Eliminar registros médicos asociados al animal antes de eliminarlo
+            List<RegistroMedico> historial = registroMedicoDao.findByAnimal(animal);
+            for (RegistroMedico registroMedico : historial) {
+                registroMedicoDao.delete(registroMedico.getObjectId());
+            }
+
+            // Eliminar el animal
             animalDao.delete(animal.getId());
+
             System.out.println("Animal eliminado correctamente");
         } catch (Exception e) {
             System.out.println("Error al eliminar el animal: " + e.getMessage());

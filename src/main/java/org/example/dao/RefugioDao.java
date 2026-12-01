@@ -53,7 +53,7 @@ public class RefugioDao {
         }
     }
 
-    public Refugio leerDatos() {
+    public Refugio leerDatosRefugio() {
         Document doc = getCollection().find().first();
         if (doc == null) {
             return null;
@@ -67,7 +67,7 @@ public class RefugioDao {
         return refugio;
     }
 
-    public void modificarRefugio(Refugio refugio) throws Exception {
+    public void modificarDatosRefugio(Refugio refugio) throws Exception {
         try {
             Document doc = asDocument(refugio);
             // No hacemos replaceOne, porque la primera vez no tenemos el _id, y después tampoco se necesita.

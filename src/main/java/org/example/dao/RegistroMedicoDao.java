@@ -90,7 +90,7 @@ public class RegistroMedicoDao extends Dao {
         }
     }
 
-    public void delete(int registroMedicoObjectId) throws Exception {
+    public void delete(String registroMedicoObjectId) throws Exception {
         try {
             getCollection().deleteOne(new Document("_id", registroMedicoObjectId));
         } catch (Exception e) {

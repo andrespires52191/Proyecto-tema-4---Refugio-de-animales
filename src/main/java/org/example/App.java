@@ -37,10 +37,10 @@ public class App {
                     new MenuRefugio(refugioDao);
                     break;
                 case 2:
-                    new MenuAnimales(animalDao, registroMedicoDao);
+                    new MenuAnimales(animalDao, registroMedicoDao, adopcionDao);
                     break;
                 case 3:
-                    new MenuAdoptantes(adoptanteDao);
+                    new MenuAdoptantes(adoptanteDao, adopcionDao);
                     break;
                 case 4:
                     new MenuAdopciones(adopcionDao, animalDao, adoptanteDao);
