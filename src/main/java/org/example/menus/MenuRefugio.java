@@ -49,13 +49,12 @@ public class MenuRefugio {
             System.out.println("Todavía no hay datos del refugio.");
             return;
         }
-        System.out.println("Datos del refugio:");
         System.out.println("Nombre: " + refugio.getNombre());
         System.out.println("Fecha de apertura: " + refugio.getFechaApertura());
-        System.out.println("Información de contacto: " + refugio.getInformacionContacto());
         System.out.println("CIF: " + refugio.getCif());
         System.out.println("Razón social: " + refugio.getRazonSocial());
         System.out.println("Dirección: " + refugio.getDireccion());
+        System.out.println("Información de contacto: " + refugio.getInformacionContacto());
     }
 
     private void modificarDatos() {

@@ -1,6 +1,8 @@
 package org.example.utils;
 
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.PrintStream;
 import java.util.logging.*;
 
 public class Logger {
@@ -13,6 +15,11 @@ public class Logger {
         }
         // Configurar guardado de logs
         try {
+            // Redirigir System.err a un archivo de log.
+            // En especial por mensajes provenientes de XStream.
+            PrintStream errStream = new PrintStream(new FileOutputStream("debug.log", true));
+            System.setErr(errStream);
+
             // Archivo log (true = añade sin borrar lo anterior)
             FileHandler fileHandler = new FileHandler("debug.log", true);
             fileHandler.setFormatter(new SimpleFormatter());
