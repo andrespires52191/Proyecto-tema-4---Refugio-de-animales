@@ -3,9 +3,6 @@ package org.example.models;
 import java.time.LocalDate;
 
 public class Adoptante {
-    //Adoptantes (DNI/NIE, nombre, apellidos, teléfono, dirección, email, fecha de registro y
-    //preferencias de adopción).
-
     String objectId;
     int id;
     String dni;

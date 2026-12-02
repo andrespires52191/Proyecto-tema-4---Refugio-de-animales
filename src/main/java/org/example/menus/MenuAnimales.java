@@ -25,9 +25,6 @@ public class MenuAnimales {
         this.registroMedicoDao = registroMedicoDao;
         this.adopcionDao = adopcionDao;
 
-        //Gestión de los animales (altas, bajas, modificaciones, visualización de los animales y sus
-        //características, consulta del historial médico).
-
         final String MENU = "1) Listado de animales\n" +
                 "2) Consultar animales por nombre\n" +
                 "3) Consultar animales por raza\n" +

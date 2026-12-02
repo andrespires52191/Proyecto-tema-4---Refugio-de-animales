@@ -13,15 +13,6 @@ public class MenuRefugio {
     public MenuRefugio(RefugioDao refugioDao) {
         this.refugioDao = refugioDao;
 
-
-        //Visualización de un menú principal con los datos más relevantes del refugio (por ejemplo
-        //nombre, fecha de apertura, dirección, CIF, información de contacto...).
-
-        //Refugio (visualización y modificación de los datos del refugio: razón social, CIF, dirección,
-        //información de contacto...).
-
-// Refugio(String nombre, LocalDate fechaApertura, String informacionContacto, String cif, String razonSocial, String direccion)
-
         final String MENU = "1) Visualizar datos del refugio\n" +
                 "2) Modificar datos del refugio\n" +
                 "3) Volver al menú principal";

@@ -20,15 +20,6 @@ public class MenuAdoptantes {
         this.adoptanteDao = adoptanteDao;
         this.adopcionDao = adopcionDao;
 
-        //Gestión de los adoptantes (altas, bajas, modificaciones, visualización de los adoptantes y
-        //consulta de sus solicitudes y adopciones).
-
-        //Listado de adoptantes que se han registrado en el refugio. De cada adoptante se
-        //debe registrar el DNI/NIE, nombre, apellidos, teléfono de contacto, dirección, email,
-        //fecha de registro y preferencias de adopción. Además, por cada adoptante se deberán
-        //poder consultar sus solicitudes y adopciones. Posibilidad de exportar dichos datos
-        //como fichero XML y JSON.
-
         final String MENU = "1) Listado de adoptantes\n" +
                 "2) Consultar adoptante por DNI\n" +
                 "3) Consultar adoptante por nombre\n" +

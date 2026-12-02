@@ -29,10 +29,6 @@ public class MenuAdopciones {
         this.animalDao = animalDao;
         this.adoptanteDao = adoptanteDao;
 
-        //Gestión de las adopciones (altas, bajas, modificaciones, visualización de las adopciones
-        //y de las personas y animales asociados, posibilidad de registrar solicitudes y modificar su
-        //estado).
-
         final String MENU = "1) Listado de adopciones\n" +
                 "2) Consultar solicitudes por estado\n" +
                 "3) Consultar solicitudes por animal\n" +
